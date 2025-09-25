@@ -1,0 +1,212 @@
+.shutter-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.cyber-grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at center, rgba(0, 255, 65, 0.05) 0%, transparent 70%);
+  background-size: 30px 30px, 30px 30px, 100% 100%;
+  animation: gridPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes gridPulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+.shutter-panels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shutter-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(0, 0, 0, 0.95) 0%, 
+    rgba(0, 20, 0, 0.95) 50%, 
+    rgba(0, 0, 0, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(0, 255, 65, 0.3);
+  transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.shutter-panel.left {
+  left: 0;
+  border-right: 1px solid rgba(0, 255, 65, 0.5);
+}
+
+.shutter-panel.right {
+  right: 0;
+  border-left: 1px solid rgba(0, 255, 65, 0.5);
+}
+
+.shutter-container.opening .shutter-panel.left {
+  transform: translateX(-100%);
+}
+
+.shutter-container.opening .shutter-panel.right {
+  transform: translateX(100%);
+}
+
+.panel-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tech-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(0, 255, 65, 0.1) 25%, rgba(0, 255, 65, 0.1) 26%, transparent 27%, transparent 74%, rgba(0, 255, 65, 0.1) 75%, rgba(0, 255, 65, 0.1) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(0, 255, 65, 0.1) 25%, rgba(0, 255, 65, 0.1) 26%, transparent 27%, transparent 74%, rgba(0, 255, 65, 0.1) 75%, rgba(0, 255, 65, 0.1) 76%, transparent 77%, transparent);
+  background-size: 100px 100px;
+  animation: techLinesMove 3s linear infinite;
+}
+
+@keyframes techLinesMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(100px, 100px); }
+}
+
+.loading-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.logo-container {
+  margin-bottom: 40px;
+}
+
+.cyber-logo {
+  position: relative;
+}
+
+.logo-text {
+  font-family: 'Orbitron', monospace;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #00ff41;
+  text-shadow: 
+    0 0 10px #00ff41,
+    0 0 20px #00ff41,
+    0 0 30px #00ff41,
+    0 0 40px #00ff41;
+  letter-spacing: 8px;
+  animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+  0% { 
+    text-shadow: 
+      0 0 10px #00ff41,
+      0 0 20px #00ff41,
+      0 0 30px #00ff41;
+  }
+  100% { 
+    text-shadow: 
+      0 0 20px #00ff41,
+      0 0 30px #00ff41,
+      0 0 40px #00ff41,
+      0 0 50px #00ff41;
+  }
+}
+
+.logo-underline {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ff41, transparent);
+  margin-top: 10px;
+  animation: underlineGlow 2s ease-in-out infinite;
+}
+
+@keyframes underlineGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.loading-bar {
+  width: 300px;
+  height: 4px;
+  background: rgba(0, 255, 65, 0.2);
+  border-radius: 2px;
+  margin: 30px auto;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff41, #00cc33, #00ff41);
+  border-radius: 2px;
+  animation: loadingProgress 2s ease-in-out;
+  box-shadow: 0 0 10px #00ff41;
+}
+
+@keyframes loadingProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.loading-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #00ff41;
+  letter-spacing: 3px;
+  animation: textPulse 1s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.shutter-container.complete {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-out;
+}
+
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+  }
+  
+  .loading-bar {
+    width: 250px;
+  }
+  
+  .loading-text {
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+}
